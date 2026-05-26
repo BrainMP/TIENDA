@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ELECTRO-SHOP</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/panel.css}">
+</head>
+
+<body>
+
+<header class="header-main">
+    <div class="header-content">
+        <div class="logo-area">
+            <img th:src="@{/img/logo.png}" alt="ELECTRO-SHOP" class="logo">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Buscar en toda la tienda...">
+            <button type="button">🔍</button>
+        </div>
+
+        <div class="user-actions">
+            <div class="account-menu">
+                <button type="button" class="account-button">Mi cuenta</button>
+
+                <div class="account-dropdown">
+                    <a th:href="@{/}">Cerrar sesión</a>
+                    <a th:href="@{/registro}">Registrar nuevo usuario</a>
+                </div>
+            </div>
+
+            <div class="cart-box">
+                <img th:src="@{/img/carrito.png}" alt="Carrito" class="cart-img">
+                <span class="cart-number">( <span>0</span> )</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+</nav>
+
+<main class="panel-container">
+    <div class="panel-header">
+        <div>
+            <h1>ELECTRO-SHOP</h1>
+            <p>
+                Bienvenido,
+                <strong th:text="${usuario.nombre}"></strong>
+            </p>
+
+        </div>
+
+        <a th:href="@{/}" class="logout-link">Cerrar sesión</a>
+    </div>
+
+    <h2>Usuarios registrados</h2>
+
+    <table class="table-users">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Contraseña</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.nombre}"></td>
+            <td th:text="${u.correo}"></td>
+            <td th:text="${u.contrasena}"></td>
+            <td>
+                <a class="action-link" th:href="@{/usuarios/editar/{id}(id=${u.id})}">
+                    Editar
+                </a>
+
+                <a class="action-link action-delete"
+                   th:href="@{/usuarios/eliminar/{id}(id=${u.id})}"
+                   onclick="return confirm('¿Seguro que deseas eliminar este usuario?');">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+</body>
+</html>

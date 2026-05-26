@@ -1,0 +1,155 @@
+.panel-container {
+    width: 82%;
+    max-width: 1500px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 42px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 42px;
+}
+
+.panel-title h1 {
+    margin: 0 0 18px;
+    font-size: 34px;
+    color: #2f2f2f;
+}
+
+.panel-title p {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.logout-link {
+    color: #005dbb;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 18px;
+    margin-top: 64px;
+}
+
+.logout-link:hover {
+    text-decoration: underline;
+}
+
+.section-title {
+    margin: 0 0 22px;
+    font-size: 28px;
+    color: #2f2f2f;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-users {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 17px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-users thead th {
+    background: #005dbb;
+    color: #ffffff;
+    padding: 16px 18px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.table-users tbody td {
+    padding: 15px 18px;
+    border-bottom: 1px solid #e6e6e6;
+    color: #222222;
+    vertical-align: middle;
+}
+
+.table-users tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-users tbody tr:nth-child(even) {
+    background: #f7fbff;
+}
+
+.table-users tbody tr:hover {
+    background: #edf5ff;
+}
+
+.col-id {
+    width: 70px;
+}
+
+.col-name {
+    width: 220px;
+}
+
+.col-email {
+    width: 360px;
+}
+
+.col-password {
+    width: 220px;
+}
+
+.col-actions {
+    width: 220px;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.action-link {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background: #eaf3ff;
+    color: #005dbb;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.action-link:hover {
+    background: #d8eaff;
+}
+
+.action-delete {
+    background: #fff0f0;
+    color: #c62828;
+}
+
+.action-delete:hover {
+    background: #ffe0e0;
+}
+
+@media (max-width: 900px) {
+    .panel-container {
+        width: 94%;
+        padding: 28px 18px;
+    }
+
+    .panel-header {
+        flex-direction: column;
+    }
+
+    .logout-link {
+        margin-top: 0;
+    }
+}

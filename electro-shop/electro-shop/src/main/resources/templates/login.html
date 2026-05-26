@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ELECTRO-SHOP | Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header class="header-main">
+    <div class="header-content">
+        <div class="logo-area">
+            <img th:src="@{/img/logo.png}" alt="ELECTRO-SHOP" class="logo">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Buscar en toda la tienda...">
+            <button type="button">🔍</button>
+        </div>
+
+        <div class="user-actions">
+            <div class="account-menu">
+                <button type="button" class="account-button">Iniciar sesión</button>
+
+                <div class="account-dropdown">
+                    <a th:href="@{/}">Iniciar sesión</a>
+                    <a th:href="@{/registro}">Regístrate</a>
+                </div>
+            </div>
+
+            <div class="cart-box">
+                <img th:src="@{/img/carrito.png}" alt="Carrito" class="cart-img">
+                <span class="cart-number">( <span>0</span> )</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<main class="page-center">
+    <section class="auth-card">
+        <h1>Iniciar Sesión</h1>
+
+        <p th:if="${mensaje}" th:text="${mensaje}" class="alert-success"></p>
+        <p th:if="${error}" th:text="${error}" class="alert-error"></p>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="correo" required>
+            </div>
+
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" name="contrasena" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+
+        <p class="auth-link">
+            ¿No tienes una cuenta?
+            <a th:href="@{/registro}">Regístrate aquí</a>
+        </p>
+    </section>
+</main>
+
+</body>
+</html>
